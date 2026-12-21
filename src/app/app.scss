@@ -1,0 +1,14 @@
+@use 'mixins' as *;
+
+main {
+  padding: var(--space-xxl);
+
+  @include mobile {
+    padding: var(--space-l);
+  }
+}
+
+h1 {
+  font-size: var(--fs-xxl);
+  color: var(--color-primary-orange);
+}

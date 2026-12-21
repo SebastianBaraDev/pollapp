@@ -1,0 +1,28 @@
+// Breakpoints and reusable mixins.
+// Usage in a component: @use 'mixins' as *;
+$breakpoint-mobile: 600px;
+$breakpoint-tablet: 1024px;
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.1;
+}

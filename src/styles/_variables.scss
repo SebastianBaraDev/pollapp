@@ -1,0 +1,42 @@
+// Design tokens from the Figma file.
+// CSS custom properties are available in every component without an import.
+:root {
+  // Colors
+  --color-primary-orange: #ffb770;
+  --color-secondary-orange: #ffcfa1;
+  --color-primary-purple: #35273a;
+  --color-bg-card: #faf5fe;
+  --color-card-light: #d9d9d914;
+  --color-card-purple: #8e70991a;
+  --color-white: #ffffff;
+
+  // Fonts
+  --font-heading: 'Nerko One', cursive;
+  --font-body: 'Mulish Variable', 'Mulish', sans-serif;
+
+  // Font sizes
+  --fs-xs: 0.75rem;
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.25rem;
+  --fs-xl: 2rem;
+  --fs-xxl: 3.5rem;
+
+  // Spacing
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 24px;
+  --space-xl: 32px;
+  --space-xxl: 64px;
+
+  // Border radius
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 16px;
+  --radius-xl: 48px;
+
+  // Layout
+  --max-content-width: 1440px;
+  --transition: 150ms ease-in-out;
+}

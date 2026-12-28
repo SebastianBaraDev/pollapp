@@ -1,0 +1,15 @@
+<!-- Temporary placeholder to test routing. Replaced in part 9. -->
+<section>
+  @if (survey(); as survey) {
+    <h1>{{ survey.title }}</h1>
+    <p>Category: {{ survey.category }}</p>
+    <ol>
+      @for (question of survey.questions; track question.id) {
+        <li>{{ question.text }}</li>
+      }
+    </ol>
+  } @else {
+    <h1>Survey not found</h1>
+  }
+  <a routerLink="/">Back to all surveys</a>
+</section>

@@ -1,0 +1,36 @@
+<!-- Temporary placeholder to test data and routing. Replaced in parts 3–5. -->
+<section>
+  <h2>Ending soon</h2>
+  <ul>
+    @for (survey of surveyService.endingSoonSurveys(); track survey.id) {
+      <li>
+        <a [routerLink]="['/survey', survey.id]">{{ survey.title }}</a>
+        <span>– ends {{ survey.endDate | date: 'dd.MM.yyyy' }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2>Active surveys</h2>
+  <ul>
+    @for (survey of surveyService.activeSurveys(); track survey.id) {
+      <li>
+        <a [routerLink]="['/survey', survey.id]">{{ survey.title }}</a>
+        <span>({{ survey.category }})</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section>
+  <h2>Past surveys</h2>
+  <ul>
+    @for (survey of surveyService.pastSurveys(); track survey.id) {
+      <li>
+        <a [routerLink]="['/survey', survey.id]">{{ survey.title }}</a>
+        <span>({{ survey.category }})</span>
+      </li>
+    }
+  </ul>
+</section>

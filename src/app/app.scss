@@ -1,14 +1,6 @@
-@use 'mixins' as *;
-
 main {
-  padding: var(--space-xxl);
-
-  @include mobile {
-    padding: var(--space-l);
-  }
-}
-
-h1 {
-  font-size: var(--fs-xxl);
-  color: var(--color-primary-orange);
+  display: block;
+  width: 100%;
+  max-width: var(--max-content-width);
+  margin: 0 auto;
 }

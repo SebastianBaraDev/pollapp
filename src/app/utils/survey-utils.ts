@@ -39,3 +39,18 @@ export function compareByEndDate(a: Survey, b: Survey): number {
   const endB = b.endDate?.getTime() ?? Number.POSITIVE_INFINITY;
   return endA - endB;
 }
+
+/**
+ * Returns the text for the deadline badge, e.g. "Ends in 1 Day" or "Ends in 3 Days".
+ * @param endDate - The end date of the survey or null if it never ends.
+ */
+export function getDeadlineLabel(endDate: Date | null): string {
+  if (endDate === null) {
+    return 'No deadline';
+  }
+  const daysLeft = getDaysLeft(endDate);
+  if (daysLeft <= 0) {
+    return 'Ended';
+  }
+  return `Ends in ${daysLeft} ${daysLeft === 1 ? 'Day' : 'Days'}`;
+}

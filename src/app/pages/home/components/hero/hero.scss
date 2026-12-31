@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xl);
-  padding: var(--space-l) var(--space-xxl);
+  padding: var(--space-l) var(--page-padding);
 
   &__content {
     display: flex;
@@ -82,6 +82,7 @@
 h1 {
   font-size: var(--fs-xxl);
   color: var(--color-primary-orange);
+  text-wrap: balance; // avoids a single word in the last line
 }
 
 .btn-primary {
@@ -104,7 +105,7 @@ h1 {
     background-color: var(--color-primary-orange);
   }
 
-  @media (hover: hover) {
+  @include desktop-hover {
     &:not(:hover, :focus-visible) img {
       width: 0;
       margin-left: 0;
@@ -120,7 +121,7 @@ h1 {
   }
 }
 
-@media (hover: hover) {
+@include desktop-hover {
   .hero__visual:hover .hero__chat {
     transform: scale(1.5) translate(-20%, -20%);
   }
@@ -146,9 +147,29 @@ h1 {
   .hero {
     flex-direction: column;
 
+    // The wrapper disappears for the layout, so its children can be sorted with "order".
+    &__content {
+      display: contents;
+    }
+
     &__visual {
+      order: 1;
       width: 100%;
       max-width: 400px;
+    }
+
+    h1,
+    p {
+      align-self: flex-start;
+    }
+
+    p {
+      max-width: 520px;
+    }
+
+    p,
+    .btn-primary {
+      order: 2;
     }
   }
 }

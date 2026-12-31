@@ -15,6 +15,14 @@ $breakpoint-tablet: 1024px;
   }
 }
 
+// Only for devices with a mouse AND a desktop-sized window.
+// Tablet and mobile show the static version (see note in Figma).
+@mixin desktop-hover {
+  @media (hover: hover) and (min-width: ($breakpoint-tablet + 1px)) {
+    @content;
+  }
+}
+
 @mixin flex-center {
   display: flex;
   align-items: center;

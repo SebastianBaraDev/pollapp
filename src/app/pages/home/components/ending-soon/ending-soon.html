@@ -1,0 +1,12 @@
+<section class="ending-soon">
+  <h3 class="ending-soon__title">Ending soon surveys</h3>
+  <ul class="ending-soon__list">
+    @for (survey of surveys(); track survey.id) {
+      <li>
+        <app-highlight-card [survey]="survey" />
+      </li>
+    } @empty {
+      <li>There are no surveys ending soon.</li>
+    }
+  </ul>
+</section>

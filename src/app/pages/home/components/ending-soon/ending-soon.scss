@@ -1,0 +1,40 @@
+@use 'mixins' as *;
+
+.ending-soon {
+  max-width: calc(var(--max-list-width) + 2 * var(--page-padding));
+  margin: 0 auto;
+  padding: var(--space-l) var(--page-padding);
+
+  &__title {
+    margin-bottom: var(--space-l);
+    font-family: var(--font-body);
+    font-size: var(--fs-xl);
+  }
+
+  // All cards stay in one row. If there is not enough space, the row scrolls sideways.
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(240px, calc((100% - 2 * var(--space-l)) / 3));
+    gap: var(--space-l);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none; // hidden, the cut-off card shows that the row scrolls
+  }
+
+  li {
+    scroll-snap-align: start;
+  }
+}
+
+@include mobile {
+  .ending-soon__title {
+    font-size: var(--fs-l);
+  }
+
+  // The row reaches the screen edge, so the next card peeks in and invites to scroll.
+  .ending-soon__list {
+    margin-right: calc(-1 * var(--page-padding));
+    padding-right: var(--page-padding);
+  }
+}

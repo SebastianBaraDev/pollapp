@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 // Design tokens from the Figma file.
 // CSS custom properties are available in every component without an import.
 :root {
@@ -6,6 +8,7 @@
   --color-secondary-orange: #ffcfa1;
   --color-primary-purple: #35273a;
   --color-bg-card: #faf5fe;
+  --color-bg-card-hover: #f0e4fa;
   --color-card-light: #d9d9d914;
   --color-card-purple: #8e70991a;
   --color-white: #ffffff;
@@ -23,6 +26,7 @@
   --fs-s: 0.875rem;
   --fs-m: 1rem;
   --fs-l: 1.25rem;
+  --fs-card-title: 1.5rem;
   --fs-xl: 2rem;
   --fs-xxl: 3.5rem;
 
@@ -39,11 +43,26 @@
   --radius-m: 8px;
   --radius-l: 16px;
   --radius-xl: 48px;
+  --radius-card: 80px;
 
   // Layout
+  --page-padding: var(--space-xxl); // space between content and screen edge
   --max-content-width: 1440px;
+  --max-list-width: 1040px;
   --transition: 150ms ease-in-out;
 
   // Dot Element
   --color-hero-dot: #6c568f80;
+}
+
+@include tablet {
+  :root {
+    --page-padding: var(--space-xl);
+  }
+}
+
+@include mobile {
+  :root {
+    --page-padding: var(--space-m);
+  }
 }

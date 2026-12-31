@@ -1,0 +1,160 @@
+@use 'mixins' as *;
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-l) var(--space-xxl);
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    align-items: flex-start;
+    max-width: 520px;
+  }
+
+  &__visual {
+    position: relative;
+    width: 420px;
+  }
+
+  &__phone {
+    position: relative;
+    width: 100%;
+    z-index: 1;
+    // hides the purple dot inside the image, it is rebuilt as .hero__dot
+    mask-image: radial-gradient(ellipse 3% 3% at 23.6% 77.3%, transparent 100%, black 100%);
+  }
+
+  &__chat,
+  &__question,
+  &__star,
+  &__check,
+  &__dot {
+    position: absolute;
+    transition: transform 400ms ease-in-out;
+  }
+
+  &__chat,
+  &__question,
+  &__star {
+    z-index: 2;
+  }
+
+  &__chat {
+    top: 25%;
+    left: 18%;
+    width: 23%;
+  }
+
+  &__question {
+    top: 3%;
+    right: 10%;
+    width: 16%;
+    rotate: 15deg;
+  }
+
+  &__star {
+    bottom: 9%;
+    left: 12%;
+    width: 16%;
+  }
+
+  &__dot {
+    top: 74.5%;
+    left: 20.9%;
+    z-index: 1;
+    width: 5.5%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--color-hero-dot);
+  }
+
+  &__check {
+    bottom: 21%;
+    right: 17%;
+    width: 16%;
+  }
+}
+
+h1 {
+  font-size: var(--fs-xxl);
+  color: var(--color-primary-orange);
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-m);
+  color: var(--color-primary-purple);
+  background-color: var(--color-secondary-orange);
+  transition: background-color var(--transition);
+
+  img {
+    width: 24px;
+    height: 24px;
+    margin-left: var(--space-s);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-primary-orange);
+  }
+
+  @media (hover: hover) {
+    &:not(:hover, :focus-visible) img {
+      width: 0;
+      margin-left: 0;
+      opacity: 0;
+    }
+
+    img {
+      transition:
+        width var(--transition),
+        margin-left var(--transition),
+        opacity var(--transition);
+    }
+  }
+}
+
+@media (hover: hover) {
+  .hero__visual:hover .hero__chat {
+    transform: scale(1.5) translate(-20%, -20%);
+  }
+
+  .hero__visual:hover .hero__question {
+    transform: translate(-40%, 0) rotate(-15deg);
+  }
+
+  .hero__visual:hover .hero__star {
+    transform: translate(-10%, 0);
+  }
+
+  .hero__visual:hover .hero__dot {
+    transform: translate(-190%, 230%);
+  }
+
+  .hero__visual:hover .hero__check {
+    transform: translate(60%, 0);
+  }
+}
+
+@include tablet {
+  .hero {
+    flex-direction: column;
+
+    &__visual {
+      width: 100%;
+      max-width: 400px;
+    }
+  }
+}
+
+@include mobile {
+  h1 {
+    font-size: var(--fs-xl);
+  }
+}
